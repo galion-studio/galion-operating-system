@@ -1,0 +1,62 @@
+# Rows for the local status page. The page dials 127.0.0.1 only.
+# Add a [[service]] block for another loopback port, or a [[file]] block for a report.
+# Edit this file and the next poll picks it up. This file does not start anything.
+
+[[service]]
+id = "galion-one-live"
+name = "Galion One live"
+port = 7881
+path = "/health"
+horbm = true
+test = "Say hello on the live page. Do not restart this process."
+
+[[service]]
+id = "galion-one-7882"
+name = "Galion One test 7882"
+port = 7882
+path = "/health"
+horbm = true
+test = "Speak one sentence, then interrupt. A miss answers I don't know."
+
+[[service]]
+id = "galion-one-7883"
+name = "Galion One test 7883"
+port = 7883
+path = "/health"
+horbm = true
+test = "Speak one sentence, then interrupt. A miss answers I don't know."
+
+[[service]]
+id = "galion-one-7884"
+name = "Galion One test 7884"
+port = 7884
+path = "/health"
+horbm = true
+test = "Speak one sentence, then interrupt. A miss answers I don't know."
+
+[[service]]
+id = "knowledge"
+name = "Knowledge"
+port = 3015
+path = "/"
+test = "Open a card and confirm the page loads."
+
+[[service]]
+id = "archive"
+name = "Archive"
+port = 8790
+path = "/"
+test = "Open the archive index."
+
+[[service]]
+id = "boot-preview"
+name = "Boot preview"
+port = 8791
+path = "/galionOS"
+test = "Open the boot preview and let it finish."
+
+[[file]]
+id = "card-generator"
+name = "Card generator"
+path = "G:\\galion\\knowledge-gen\\REPORT.md"
+test = "Read the generator report when the file is present."

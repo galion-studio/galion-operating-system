@@ -72,6 +72,30 @@ fn stub_listener_and_a_marker_print_the_three_states() {
 }
 
 #[test]
+fn serve_refuses_the_live_voice_port_and_a_missing_config() {
+    let live = bin().args(["serve", "--listen", "7881"]).output().unwrap();
+    assert_eq!(live.status.code(), Some(2));
+    assert!(live.stdout.is_empty());
+    let err = String::from_utf8(live.stderr).unwrap();
+    assert!(err.contains("7881"), "{err}");
+
+    let missing = bin()
+        .args([
+            "serve",
+            "--listen",
+            "7790",
+            "--config",
+            "/no/such/galion-status-services.toml",
+        ])
+        .output()
+        .unwrap();
+    assert_eq!(missing.status.code(), Some(2));
+    assert!(missing.stdout.is_empty());
+    let err = String::from_utf8(missing.stderr).unwrap();
+    assert!(err.contains("could not read"), "{err}");
+}
+
+#[test]
 fn json_is_the_same_rows_for_scripts() {
     let closed = closed_port();
     let root = std::env::temp_dir().join(format!("galion-status-json-{}", std::process::id()));
