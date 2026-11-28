@@ -120,7 +120,7 @@ A later model, including a streaming Zipformer, is checked on its own card befor
 
 ## 26. What is a roadmap item, and what is only a goal?
 
-Roadmap, in the brand guide's sense: Galion OS Voice, then the Hermes GUI, and the OS image that neither profile has yet. Planned: the Plus and Ultra prices, and a public research host that the repo does not create. Goals, and only goals: a large company, further maintainers, hardware partners, and any revenue line that is not the three already written. The nine-step voice path is in development as a plan. Owner approval was still pending in the review note. It is not a shipped feature.
+Roadmap, in the brand guide's sense: Galion OS Voice, then the Hermes GUI, and the OS image that neither profile has yet. Planned: the Plus and Ultra prices, and a public research host that the repo does not create. Goals, and only goals: a large company, further maintainers, hardware partners, and any revenue line that is not the three already written. The nine-step voice path is in development as a plan. On 28 November 2026 the owner decided to follow it, including taking the reply pack off the speaking path and using a phrasebook instead. It is not a shipped feature.
 
 ## 27. What if the only maintainer stops?
 

@@ -44,10 +44,10 @@ The review's verdict, from four readings, was unanimous: a card reader with a mi
 
 ### The nine steps
 
-The review's combined path is the path this plan follows. The same note says owner approval was still pending when it was written. Each step is done only if the one before it is still true on the laptop. The live local service on port 7881 stays up. The test server binds `127.0.0.1:7882` only, with a port flag. It does not listen until someone starts it.
+The review's combined path is the path this plan follows. On 28 November 2026 the owner decided to take that path: the reply pack comes off the speaking path, and a Galion phrasebook takes its place. Each step is done only if the one before it is still true on the laptop. The live local service on port 7881 stays up. The test server binds `127.0.0.1:7882` only, with a port flag. It does not listen until someone starts it.
 
 1. An honest silence-to-speaker timer, and an honest mic-to-stop timer. Later steps are judged on those clocks.
-2. The reply pack comes off the speaking path. An owner-written Galion phrasebook of about fifteen lines takes its place. This step conflicts with an earlier owner instruction to use that pack to reply. The conflict stays visible until the owner confirms the change. The reason to take the pack off is in the risks below.
+2. The reply pack comes off the speaking path. An owner-written Galion phrasebook of about fifteen lines takes its place. The owner decided this on 28 November 2026, superseding the earlier instruction to use that pack to reply. The reason to take the pack off is in the risks below.
 3. A knowledge card is spoken only on an exact title or alias. A cover match returns "I don't know." The cards themselves are not edited.
 4. Echo cancellation is off on every page, and the one-dot page stops playback on barge-in.
 5. Nods and the wait-hum leave the live tick. The line that will actually be spoken is the line that is prepared ahead.
@@ -90,7 +90,7 @@ An honest miss passes the honesty rule. It still fails the goal that ordinary ta
 
 ### Risks
 
-- The pack-off step disagrees with the earlier "use it to reply" instruction. Shipping the pack speaks other people's lines. The review recorded the mix as restrictive: DailyDialog is CC BY-NC-SA 4.0, EmpatheticDialogues is CC BY-NC 4.0, OpenSubtitles-en is CC BY-NC, and Blended Skill Talk and PersonaChat/ConvAI2 are CC BY 4.0. The built mix follows the non-commercial terms. Those files stay off the product and out of git.
+- Shipping the pack speaks other people's lines. The earlier instruction to use it to reply was superseded by the owner's decision of 28 November 2026. The review recorded the mix as restrictive: DailyDialog is CC BY-NC-SA 4.0, EmpatheticDialogues is CC BY-NC 4.0, OpenSubtitles-en is CC BY-NC, and Blended Skill Talk and PersonaChat/ConvAI2 are CC BY 4.0. The built mix follows the non-commercial terms. Those files stay off the product and out of git.
 - A short cover can still speak a wrong fact if step 3 is skipped. Confidence alone did not make the name question safe on every card shape.
 - The recogniser can change the question before the brain sees it. "how are you" became "where you".
 - A flat sentence that waits 640 ms cannot show a gap under 300 ms. Lowering the pause before the honest timer exists would only move the lying clock.

@@ -1,0 +1,3 @@
+EVAL SWARM (SVGV-36) 2026-11-28 20:22 - all 4 done, reports in eval-reports/*.md
+Unanimous verdict: "card reader with a microphone".
+Recommended combined path (owner approval pending): 1 honest silence-to-speaker + mic-to-stop timer; 2 pack off speaking path + owner-written Galion phrasebook (~15 lines) [conflicts w/ owner's earlier "use it to reply"]; 3 card only on title/alias; 4 echo cancel off all pages + /dot stops on barge_in; 5 nods/hum off live tick, prerender the line that will actually be spoken; 6 finished line yields ~240ms, 640 only fillers (unlock 480 floor); 7 Vosk small vs lgraph on laptop, Zipformer 2nd; 8 SpeexDSP + Silero barge for speakers; 9 unlink delete list after green. Budget: $0 (all 4). Optional only: OpenRouter draft phrasebook candidates.
