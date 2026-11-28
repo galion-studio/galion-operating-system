@@ -1,4 +1,7 @@
-//! Print one local status screen. Loopback only. Does not start a service.
+//! Local status. Loopback only. Does not start a service.
+//!
+//! No subcommand prints the architecture table and exits.
+//! `serve` listens on `127.0.0.1` until it is stopped.
 
 use std::env;
 use std::path::PathBuf;
@@ -13,10 +16,15 @@ fn main() -> ExitCode {
         eprintln!("galion-status: refuses --execute");
         return ExitCode::from(2);
     }
+    if args.first().is_some_and(|arg| arg == "serve") || args.iter().any(|arg| arg == "--serve") {
+        return galion_status::serve::run(&args);
+    }
     if args.iter().any(|arg| arg == "--help" || arg == "-h") {
         println!("galion-status [--json] [--root DIR] [--port NAME=PORT]");
+        println!("galion-status serve [--listen PORT] [--config FILE]");
         println!("Prints up, down, or not installed for each service in docs/ARCHITECTURE.md.");
         println!("--json prints a JSON array of name, port, and state.");
+        println!("serve listens on 127.0.0.1:7790 until stopped. It does not bind 7881.");
         println!("Dials 127.0.0.1 only.");
         return ExitCode::from(0);
     }

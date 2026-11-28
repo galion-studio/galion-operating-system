@@ -1,6 +1,13 @@
-//! Local status for the ports named in `docs/ARCHITECTURE.md`.
+//! Local status for this machine.
 //!
+//! With no subcommand, the binary prints the ports named in `docs/ARCHITECTURE.md` and exits.
+//! `serve` reads `services.toml` and answers a page on `127.0.0.1` only.
 //! Every probe uses `127.0.0.1`. Nothing is started.
+
+pub mod config;
+pub mod render;
+pub mod serve;
+pub mod snapshot;
 
 use std::io::{Read, Write};
 use std::net::{IpAddr, Ipv4Addr, SocketAddr, TcpStream};
