@@ -39,9 +39,9 @@ if ($WslBin -match "'" -or $WslConfig -match "'") {
     Write-Error "The repo path contains a quote. Run the binary by hand."
 }
 $Port = $env:GALION_STATUS_PORT
-& wsl.exe -d Ubuntu -- bash -lc "test -x '$WslBin'"
+& wsl.exe -d Galion-Ubuntu -- bash -lc "test -x '$WslBin'"
 if ($LASTEXITCODE -ne 0) {
     Write-Error "No binary yet. Build it in WSL, then run this script again. Expected $WslBin"
 }
-& wsl.exe -d Ubuntu -- bash -lc "export GALION_STATUS_PORT='$Port'; exec '$WslBin' serve --config '$WslConfig' --listen '$Port'"
+& wsl.exe -d Galion-Ubuntu -- bash -lc "export GALION_STATUS_PORT='$Port'; exec '$WslBin' serve --config '$WslConfig' --listen '$Port'"
 exit $LASTEXITCODE
