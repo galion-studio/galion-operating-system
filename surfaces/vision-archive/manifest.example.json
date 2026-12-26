@@ -1,0 +1,32 @@
+{
+  "title": "Founder Vision Audio Archive",
+  "example": true,
+  "label": "Example / reference data",
+  "note": "This file is reference data for the offline archive. It is not a live local manifest.json. Private .m4a and .wav recordings stay on the laptop and are not in git.",
+  "entries": [
+    {
+      "id": "2026-12-26-galion-one-interface-vision",
+      "title": "Galion one-interface vision",
+      "speaker": "Maciej Grajczyk",
+      "recorded_at": "2026-12-26T19:34:00+01:00",
+      "recorded_label": "2026-12-26 19:34 CET",
+      "timezone": "Europe/Zagreb",
+      "duration_s": 106.1,
+      "audio": [
+        "audio/2026-12-26-galion-one-interface-vision.m4a",
+        "audio/2026-12-26-galion-one-interface-vision.wav"
+      ],
+      "source_audio": "vision-reference/2026-12-26-galion-one-interface-vision.m4a",
+      "transcript_source": "Verbatim founder vision transcript supplied with the 26 December 2026 recording note.",
+      "segment_note": "The supplied transcript is one verbatim span. Finer timestamps were not recorded with it. Run transcribe-local.sh on the local audio for measured segment times.",
+      "transcript": "So imagine all of the operational systems like Windows, Linux, Macs or I don't have them like Android or Smart TVs, everything belongs in one sphere of operating system, okay? And there are just too much buttons everywhere. And if you provide a user just one interface that he can connect through and it's your interface on their phones, smart TVs, their smart watches, is very intelligent infrastructure that can adapt in real time. Inside of it is a core, core with agentic powers, okay? So there is a lot, there is primary one agent, one model, one brain that thinks. And that is your companion, okay? Because we can see currently I have predicted this a long time ago, but we are going into the bot era, okay? So everybody is trying to do its own companions. And we have created a base on the old Microsoft technology from 2012, from the, you know, clever bot era, very CPU efficient engine for like compiler and decompiler for retrieving the raw data, okay? And that is, it's a bit different than AI, but it has all of the characteristics of the AI.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 106.1,
+          "text": "So imagine all of the operational systems like Windows, Linux, Macs or I don't have them like Android or Smart TVs, everything belongs in one sphere of operating system, okay? And there are just too much buttons everywhere. And if you provide a user just one interface that he can connect through and it's your interface on their phones, smart TVs, their smart watches, is very intelligent infrastructure that can adapt in real time. Inside of it is a core, core with agentic powers, okay? So there is a lot, there is primary one agent, one model, one brain that thinks. And that is your companion, okay? Because we can see currently I have predicted this a long time ago, but we are going into the bot era, okay? So everybody is trying to do its own companions. And we have created a base on the old Microsoft technology from 2012, from the, you know, clever bot era, very CPU efficient engine for like compiler and decompiler for retrieving the raw data, okay? And that is, it's a bit different than AI, but it has all of the characteristics of the AI."
+        }
+      ]
+    }
+  ]
+}

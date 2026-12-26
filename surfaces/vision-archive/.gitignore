@@ -1,0 +1,8 @@
+# Local working files. Private recordings stay on the laptop.
+manifest.json
+audio/
+exports/
+*.m4a
+*.wav
+*.M4A
+*.WAV
