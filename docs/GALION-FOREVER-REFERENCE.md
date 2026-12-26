@@ -71,7 +71,13 @@ HORBM after that release is the next lock. It is shipped when a laptop record sa
 
 The first screen is a zero-install local Web/PWA surface scaled by `--u`. It binds `127.0.0.1` and the LAN. The same surface adapts across desktop, phone, TV, and watch.
 
-Record, 26 December 2026. `surfaces/adaptive-shell/` is on `main` of this repository (merge of pull request 98, commit `3231c31`). It is an offline preview: one window, one prompt, one `--u` unit, forms `desk`, `hand`, `room`, and `glance`. It opens from the file or from `127.0.0.1`. Replies in that preview are labelled demo state. The preview does not call Hermes. A LAN bind, a PWA install path, and a live companion reply are the rest of this lock. They are done when a laptop record says so.
+Record, 26 December 2026. Three local HTML surfaces are on `main` of this repository:
+
+- `surfaces/adaptive-shell/` (pull request 98): offline preview, one window, one prompt, one `--u` unit, forms `desk`, `hand`, `room`, and `glance`. Opens from the file or from `127.0.0.1`. Replies are labelled demo state. The preview does not call Hermes.
+- `surfaces/layout-engine/` (pull request 100): deterministic modes `ambient`, `chat`, `card`, and `action`. Demo data is labelled. A miss in chat is `I don't know.`
+- `surfaces/input-adapters/` (pull request 101): desktop, TV, watch, and touch intents. Marked in development. Local preview on `127.0.0.1`.
+
+`docs/vision-one-interface/01-one-interface-manifesto.md` (pull request 99) is the architecture manifesto for one adaptive surface. That note was written before the `--u` preview landed, and it still says `--u` is a design name. The later surface folders implement the preview. A LAN bind, a PWA install path, and a live companion reply are the rest of this lock. They are done when a laptop record says so.
 
 ### 3. HORBM identity: CPU-first deterministic companion
 
@@ -137,7 +143,7 @@ This section is a snapshot. Later work updates the repositories. This file stays
 
 **Laptop.** Windows plus WSL Ubuntu. Files under `G:\galion`. Real gate machine name `GALION-STUDIO`. The 28 November notes named the CPU as Intel i7-13620H.
 
-**This repository.** `galion-studio/galion-operating-system`. Galion OS is the direction. No OS image is published. `galion-init` is an in-memory prototype of the boot plan. It refuses to be PID 1. It is not an image. The adaptive companion shell preview lives in `surfaces/adaptive-shell/`.
+**This repository.** `galion-studio/galion-operating-system`. Galion OS is the direction. No OS image is published. `galion-init` is an in-memory prototype of the boot plan. It refuses to be PID 1. It is not an image. Local companion previews live in `surfaces/adaptive-shell/`, `surfaces/layout-engine/`, and `surfaces/input-adapters/`. The one-interface manifesto lives in `docs/vision-one-interface/01-one-interface-manifesto.md`.
 
 **Knowledge.** `galion-studio/galion-knowledge`. Release `v2.0.0` is published as recorded in point 1. The V2 site is a local static pack. `python3 serve.py` binds `127.0.0.1:3015`. The truth gate is Rust.
 
@@ -147,7 +153,7 @@ This section is a snapshot. Later work updates the repositories. This file stays
 
 **HORBM on the voice path.** The deep dive records the seam `seam:horbm-not-landed` and `FakeEngine` until a real brain is linked. That seam is closed when a laptop record shows the brain linked.
 
-**Adaptive surface.** Preview only, as recorded in point 2.
+**Adaptive surface.** Local HTML previews only, as recorded in point 2.
 
 **30-day companion window.** Open until `GALION-STUDIO` shows it.
 
@@ -157,7 +163,7 @@ This section is a snapshot. Later work updates the repositories. This file stays
 2. Read `LICENSE` and `README.md` in this repository. Do not edit `LICENSE`.
 3. Read `docs/company/THE-WORLD.md`, `docs/company/WHAT-IS-GALION.md`, and `docs/company/DEVELOPMENT-PLAN.md`.
 4. Read `docs/brand/BRANDING-V2.md` for names, status words, colour, and the one-dot surface.
-5. Read `docs/ARCHITECTURE.md` and `docs/STACK-MAP.md` for how the pieces sit on one machine.
+5. Read `docs/vision-one-interface/01-one-interface-manifesto.md` for the one-interface architecture, then `docs/ARCHITECTURE.md` and `docs/STACK-MAP.md` for how the pieces sit on one machine.
 6. Read `docs/deep-dive/horbm.md` for HORBM, `horbm-memory`, and the voice seam.
 7. Read `docs/company/reviews/2026-11-28/rules.md` for the 28 November owner rules, then apply the 26 December locks in this file.
 8. Open the three resume repositories:
@@ -174,7 +180,7 @@ Related trees, when the task names them: `galion-studio/obsidian-open-mind`, `ga
 
 This file unifies founder locks of 26 December 2026 with records already in git and on GitHub. It does not replace those files.
 
-- This repository: `README.md`, `LICENSE`, `docs/company/THE-WORLD.md`, `docs/company/WHAT-IS-GALION.md`, `docs/company/DEVELOPMENT-PLAN.md`, `docs/company/INVESTOR-QA.md`, `docs/company/POLITICIAN-QA.md`, `docs/company/reviews/2026-11-28/rules.md`, `docs/company/reviews/2026-11-28/owner-perspective.md`, `docs/brand/BRANDING-V2.md`, `docs/ARCHITECTURE.md`, `docs/STACK-MAP.md`, `docs/deep-dive/horbm.md`, `docs/deep-dive/GLOSSARY.md`, `surfaces/adaptive-shell/README.md`, `labs/README.md`, `labs/GOVERNANCE.md`.
+- This repository: `README.md`, `LICENSE`, `docs/company/THE-WORLD.md`, `docs/company/WHAT-IS-GALION.md`, `docs/company/DEVELOPMENT-PLAN.md`, `docs/company/INVESTOR-QA.md`, `docs/company/POLITICIAN-QA.md`, `docs/company/reviews/2026-11-28/rules.md`, `docs/company/reviews/2026-11-28/owner-perspective.md`, `docs/brand/BRANDING-V2.md`, `docs/ARCHITECTURE.md`, `docs/STACK-MAP.md`, `docs/deep-dive/horbm.md`, `docs/deep-dive/GLOSSARY.md`, `docs/vision-one-interface/01-one-interface-manifesto.md`, `surfaces/adaptive-shell/README.md`, `surfaces/layout-engine/README.md`, `surfaces/input-adapters/README.md`, `labs/README.md`, `labs/GOVERNANCE.md`.
 - `galion-studio/galion-knowledge`: `README.md`, `CREDITS.md`, `v2/data/SCHEMA.md`, release `v2.0.0`.
 - `galion-studio/galion-one-voice`: `README.md`.
 - Founder voice memo and 6-Point CEO Foundation Plan, 26 December 2026, as locked for this reference.
