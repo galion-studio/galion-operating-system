@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galion layout engine — demo</title>
+  <meta name="theme-color" content="#0A0A0C">
+  <link rel="stylesheet" href="./states.css">
+</head>
+<body class="galion-demo">
+  <div class="galion-demo-shell">
+    <p class="galion-demo-banner">
+      <strong>Demo data.</strong>
+      This page is a local preview of the companion surface. Nothing here is a live Galion session, a live HORBM answer, or a real system action.
+    </p>
+
+    <div class="galion-mount" id="mount"></div>
+
+    <ul class="galion-demo-preview" aria-label="Demo preview">
+      <li><button type="button" data-preview="ambient" aria-current="true">Ambient</button></li>
+      <li><button type="button" data-preview="chat">Chat</button></li>
+      <li><button type="button" data-preview="card">Card</button></li>
+      <li><button type="button" data-preview="action-confirm">Action</button></li>
+      <li><button type="button" data-preview="action-progress">Progress</button></li>
+    </ul>
+    <p class="galion-demo-hint">Keys 1–4 switch modes. Escape returns to ambient. Clock is local time.</p>
+  </div>
+
+  <script type="module">
+    import { createLayoutEngine } from "./layout-engine.js";
+
+    const DEMO = true;
+
+    const demoChatTurns = [
+      { role: "you", text: "What is Galion OS?" },
+      {
+        role: "galion",
+        text: "Demo reply: Galion OS is a free, open-source operating system built on Linux. MIT licensed.",
+      },
+    ];
+
+    const payloads = {
+      ambient: {
+        demo: DEMO,
+        mode: "ambient",
+        presence: "idle",
+        status: "Here.",
+      },
+      chat: {
+        demo: DEMO,
+        mode: "chat",
+        presence: "idle",
+        chat: {
+          open: true,
+          placeholder: "Ask Galion",
+          turns: demoChatTurns.slice(),
+        },
+      },
+      card: {
+        demo: DEMO,
+        mode: "card",
+        presence: "idle",
+        card: {
+          title: "Galion OS",
+          facts: [
+            "Galion OS is a free, open-source operating system built on Linux and Rust.",
+            "It is private by default. Your data stays on hardware you control.",
+            "The licence is MIT.",
+          ],
+          source: "README.md in this repository",
+          date: "2026-12-26",
+          speaker: "Galion Labs",
+          provenance: {
+            note: "Demo provenance. Facts above are copied from the repository README, not retrieved live.",
+            path: "README.md",
+          },
+          raw: {
+            demo: true,
+            title: "Galion OS",
+            licence: "MIT",
+          },
+        },
+      },
+      "action-confirm": {
+        demo: DEMO,
+        mode: "action",
+        presence: "listening",
+        action: {
+          kind: "confirm",
+          title: "Start a five-minute timer?",
+          detail: "Demo action. Nothing on this machine will be timed.",
+          confirmLabel: "Confirm",
+          cancelLabel: "Not now",
+        },
+      },
+      "action-progress": {
+        demo: DEMO,
+        mode: "action",
+        presence: "working",
+        action: {
+          kind: "progress",
+          title: "Searching files",
+          detail: "Demo progress. No files are being read.",
+          progress: 0,
+        },
+      },
+    };
+
+    const mount = document.getElementById("mount");
+    const buttons = [...document.querySelectorAll("[data-preview]")];
+    let current = "ambient";
+    let progressTimer = 0;
+    let chatTurns = demoChatTurns.slice();
+
+    const engine = createLayoutEngine(mount, {
+      onSubmit(text) {
+        const reply = demoReply(text);
+        chatTurns = chatTurns.concat(
+          { role: "you", text },
+          { role: "galion", text: reply },
+        );
+        show("chat");
+      },
+      onConfirm() {
+        show("action-progress");
+      },
+      onCancel() {
+        show("ambient");
+      },
+    });
+
+    function demoReply(text) {
+      const q = text.trim().toLowerCase();
+      if (q === "what is galion os?" || q === "what is galion os") {
+        return "Demo reply: Galion OS is a free, open-source operating system built on Linux. MIT licensed.";
+      }
+      if (q === "who are you?" || q === "who are you") {
+        return "Demo reply: I'm Galion.";
+      }
+      return "I don't know.";
+    }
+
+    function mark(name) {
+      for (const button of buttons) {
+        const on = button.getAttribute("data-preview") === name;
+        button.setAttribute("aria-current", on ? "true" : "false");
+      }
+    }
+
+    function stopProgress() {
+      if (progressTimer) {
+        window.clearInterval(progressTimer);
+        progressTimer = 0;
+      }
+    }
+
+    function show(name) {
+      stopProgress();
+      current = name;
+      mark(name);
+
+      if (name === "chat") {
+        engine.apply({
+          ...payloads.chat,
+          chat: { ...payloads.chat.chat, turns: chatTurns.slice() },
+        });
+        return;
+      }
+
+      if (name === "action-progress") {
+        let step = 0;
+        const tick = () => {
+          step += 1;
+          const progress = Math.min(1, step / 12);
+          engine.apply({
+            ...payloads["action-progress"],
+            action: { ...payloads["action-progress"].action, progress },
+          });
+          if (progress >= 1) {
+            stopProgress();
+            window.setTimeout(() => {
+              if (current === "action-progress") show("ambient");
+            }, 700);
+          }
+        };
+        tick();
+        progressTimer = window.setInterval(tick, 280);
+        return;
+      }
+
+      engine.apply(payloads[name] || payloads.ambient);
+    }
+
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        show(button.getAttribute("data-preview"));
+      });
+    }
+
+    window.addEventListener("keydown", (event) => {
+      if (event.target && (event.target.tagName === "INPUT" || event.target.tagName === "TEXTAREA")) {
+        if (event.key === "Escape") {
+          event.target.blur();
+          show("ambient");
+        }
+        return;
+      }
+      if (event.key === "1") show("ambient");
+      if (event.key === "2") show("chat");
+      if (event.key === "3") show("card");
+      if (event.key === "4") show("action-confirm");
+      if (event.key === "Escape") show("ambient");
+    });
+
+    show("ambient");
+  </script>
+</body>
+</html>
