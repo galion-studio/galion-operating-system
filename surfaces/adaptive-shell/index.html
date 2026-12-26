@@ -1,0 +1,60 @@
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2026 Galion Labs -->
+<!DOCTYPE html>
+<html lang="en" data-form="desk" data-round="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0A0A0C">
+  <title>Galion companion shell</title>
+  <link rel="stylesheet" href="shell.css">
+</head>
+<body>
+  <div class="wash" aria-hidden="true"></div>
+
+  <main class="stage" id="stage">
+    <section class="shell" id="shell" aria-label="Galion companion">
+      <header class="mark">
+        <span class="dot" id="dot" aria-hidden="true"></span>
+        <p class="name">Galion</p>
+        <p class="demo-label">Offline preview. Demo state.</p>
+      </header>
+
+      <div class="response" id="response" aria-live="polite">
+        <p class="reply" id="reply">Type or speak. This preview stays on this machine.</p>
+      </div>
+
+      <form class="bar" id="bar" action="#" method="get">
+        <label class="sr" for="prompt">Ask Galion</label>
+        <input
+          id="prompt"
+          name="q"
+          type="text"
+          autocomplete="off"
+          enterkeyhint="send"
+          placeholder="Ask Galion"
+          maxlength="400"
+        >
+        <button class="speak" id="speak" type="button" hidden>Speak</button>
+      </form>
+
+      <details class="more" id="more">
+        <summary>Show more</summary>
+        <dl class="facts" id="facts">
+          <div><dt>Surface</dt><dd>Offline companion preview. No Hermes call.</dd></div>
+          <div><dt>Form</dt><dd id="fact-form">desk</dd></div>
+          <div><dt>Viewport</dt><dd id="fact-view">—</dd></div>
+          <div><dt>Unit</dt><dd id="fact-unit">—</dd></div>
+          <div><dt>Network</dt><dd>None. Open the file, or serve this folder on 127.0.0.1.</dd></div>
+        </dl>
+      </details>
+    </section>
+  </main>
+
+  <noscript>
+    <p class="noscript">This preview needs JavaScript for the prompt. The page still opens offline.</p>
+  </noscript>
+  <script src="shell.js"></script>
+</body>
+</html>
