@@ -1,0 +1,290 @@
+/* SPDX-License-Identifier: MIT */
+/* Copyright (c) 2026 Galion Labs
+   Founder vision archive. Tokens from docs/brand/BRANDING-V2.md.
+   No font fetch. No CDN. */
+
+:root {
+  --obsidian: #0a0a0c;
+  --panel: #141418;
+  --line: #2c2c33;
+  --text: #f5f5f7;
+  --muted: #a7b6c4;
+  --amber: #f5a524;
+  --violet: #7c3aed;
+  --dot: #f5f5f7;
+  --font-display: "Jost", "IBM Plex Sans", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--obsidian);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.wash {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 80% at 12% 0%, rgba(245, 165, 36, 0.18), transparent 55%),
+    radial-gradient(90% 70% at 100% 100%, rgba(124, 58, 237, 0.16), transparent 50%),
+    var(--obsidian);
+}
+
+.stage {
+  position: relative;
+  z-index: 1;
+  max-width: 42rem;
+  margin: 0 auto;
+  padding:
+    max(32px, env(safe-area-inset-top))
+    max(20px, env(safe-area-inset-right))
+    max(48px, env(safe-area-inset-bottom))
+    max(20px, env(safe-area-inset-left));
+}
+
+.mark {
+  margin: 0 0 24px;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--dot);
+  vertical-align: middle;
+}
+
+.name {
+  display: inline;
+  margin: 0 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  margin: 12px 0 8px;
+}
+
+h1 {
+  font-size: 28px;
+}
+
+h2 {
+  font-size: 20px;
+}
+
+.status,
+.kicker,
+.meta-line,
+.audio-note,
+.search-label,
+.search-count,
+.banner,
+.noscript {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.status {
+  margin: 0;
+}
+
+.banner {
+  margin: 0 0 24px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--panel);
+}
+
+.player,
+.search-block,
+.transcript {
+  margin: 0 0 28px;
+}
+
+.kicker {
+  margin: 0;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.meta-line {
+  margin: 0 0 16px;
+}
+
+audio {
+  width: 100%;
+  margin: 0 0 8px;
+}
+
+.audio-note {
+  margin: 0;
+}
+
+.search-label {
+  display: block;
+  margin: 0 0 8px;
+}
+
+#search {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 11px;
+  padding: 12px 14px;
+  font: inherit;
+}
+
+#search:focus,
+summary:focus,
+button:focus,
+.segments button:focus {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+.search-count {
+  margin: 8px 0 0;
+}
+
+.segments {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.segments li {
+  margin: 0 0 12px;
+}
+
+.segments button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 11px;
+  padding: 14px 16px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.segments li.is-active button {
+  border-color: #3a3a44;
+}
+
+.segments li.is-match button {
+  border-color: var(--amber);
+}
+
+.segments .time {
+  display: block;
+  margin: 0 0 6px;
+  color: var(--amber);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.segments .said {
+  margin: 0;
+}
+
+.segments mark {
+  background: rgba(245, 165, 36, 0.28);
+  color: inherit;
+}
+
+.entries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 0 0 24px;
+}
+
+.entries button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.entries button[aria-current="true"] {
+  color: var(--amber);
+}
+
+.more {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.more summary {
+  cursor: pointer;
+  color: var(--text);
+}
+
+.facts {
+  margin: 12px 0 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--panel);
+}
+
+.facts div {
+  margin: 0 0 10px;
+}
+
+.facts div:last-child {
+  margin: 0;
+}
+
+.facts dt {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--amber);
+}
+
+.facts dd {
+  margin: 2px 0 0;
+}
+
+.noscript {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 0 20px 32px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto;
+  }
+}
