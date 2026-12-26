@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galion input adapters</title>
+  <meta name="theme-color" content="#0A0A0C">
+  <link rel="stylesheet" href="./focus-ring.css">
+  <style>
+    :root {
+      --obsidian: #0a0a0c;
+      --panel: #141418;
+      --line: #2c2c33;
+      --text: #f5f5f7;
+      --muted: #a7b6c4;
+      --amber: #f5a524;
+      --violet: #7c3aed;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--obsidian);
+      color: var(--text);
+      font: 16px/1.45 system-ui, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background-image:
+        radial-gradient(1200px 600px at 10% -10%, rgba(245, 165, 36, 0.16), transparent 55%),
+        radial-gradient(900px 500px at 110% 10%, rgba(124, 58, 237, 0.18), transparent 50%);
+    }
+
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 32px 20px 48px;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 500;
+      margin: 0 0 8px;
+    }
+
+    .status, .hint, .log-label, .mode-line {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .status { margin: 0 0 24px; }
+
+    .mode-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 16px;
+      margin: 0 0 20px;
+    }
+
+    .mode-line button {
+      appearance: none;
+      background: none;
+      border: 0;
+      padding: 0;
+      color: var(--muted);
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .mode-line button[aria-pressed="true"] {
+      color: var(--amber);
+    }
+
+    label.command-label {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    [data-galion-command] {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 14px 16px;
+      font: inherit;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 24px 0;
+    }
+
+    [data-galion-card] {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 16px;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    [data-galion-card][aria-current="true"] {
+      border-color: #3a3a44;
+    }
+
+    [data-galion-card] h2 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    [data-galion-card] p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .details {
+      display: none;
+      margin: -8px 0 24px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--panel);
+      color: var(--muted);
+    }
+
+    .details.open { display: block; }
+
+    .hint { margin: 0 0 20px; }
+
+    ol.log {
+      list-style: none;
+      margin: 8px 0 0;
+      padding: 0;
+      font-family: ui-monospace, monospace;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    ol.log li { padding: 2px 0; }
+
+    html[data-galion-input-mode="tv"] main { max-width: 960px; }
+    html[data-galion-input-mode="tv"] h1 { font-size: 32px; }
+    html[data-galion-input-mode="tv"] [data-galion-card] { padding: 28px; min-height: 120px; }
+    html[data-galion-input-mode="tv"] [data-galion-card] h2 { font-size: 22px; }
+    html[data-galion-input-mode="tv"] [data-galion-command] { font-size: 22px; padding: 18px 20px; }
+
+    html[data-galion-input-mode="watch"] main {
+      max-width: 280px;
+      padding: 16px 12px 24px;
+    }
+    html[data-galion-input-mode="watch"] .cards { grid-template-columns: 1fr; }
+    html[data-galion-input-mode="watch"] h1 { font-size: 16px; }
+
+    @media (max-width: 560px) {
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Input adapters</h1>
+    <p class="status">In development. Local demo. Intents come from real key, wheel, pointer, and swipe events.</p>
+
+    <div class="mode-line" role="group" aria-label="Input style">
+      <button type="button" data-mode="auto" tabindex="-1" aria-pressed="true">Auto</button>
+      <button type="button" data-mode="desktop" tabindex="-1" aria-pressed="false">Desktop</button>
+      <button type="button" data-mode="tv" tabindex="-1" aria-pressed="false">TV</button>
+      <button type="button" data-mode="watch" tabindex="-1" aria-pressed="false">Watch</button>
+      <button type="button" data-mode="touch" tabindex="-1" aria-pressed="false">Touch</button>
+    </div>
+
+    <p class="hint" id="hint"></p>
+
+    <label class="command-label" for="command">Command</label>
+    <input id="command" data-galion-command data-galion-focusable type="text" autocomplete="off" spellcheck="false" placeholder="Type or speak">
+
+    <div class="cards" id="cards">
+      <button type="button" data-galion-card data-galion-focusable tabindex="0" aria-current="true">
+        <h2>Today</h2>
+        <p>What is on this machine right now.</p>
+      </button>
+      <button type="button" data-galion-card data-galion-focusable tabindex="0">
+        <h2>Notes</h2>
+        <p>Local notes stay on this device.</p>
+      </button>
+      <button type="button" data-galion-card data-galion-focusable tabindex="0">
+        <h2>Ask</h2>
+        <p>Send a line to the companion.</p>
+      </button>
+      <button type="button" data-galion-card data-galion-focusable tabindex="0">
+        <h2>Quiet</h2>
+        <p>Mute sounds. The surface stays still.</p>
+      </button>
+    </div>
+
+    <div class="details" id="details" hidden></div>
+
+    <p class="log-label">Last intents</p>
+    <ol class="log" id="log" aria-live="polite"></ol>
+  </main>
+
+  <script type="module">
+    import { createInputAdapter } from "./input-adapter.js";
+
+    const hints = {
+      auto: "Auto follows pointer, hover, and viewport size. Keys always work. Pick Watch to use the wheel as a crown.",
+      desktop: "Desktop: / focuses the command. Enter submits. Esc clears or goes back. Arrows step cards. Space toggles details.",
+      tv: "TV: D-pad moves spatial focus. Enter or OK submits. Esc, Backspace, or BrowserBack goes back.",
+      watch: "Watch: wheel is the crown. A short press submits. A long press toggles details.",
+      touch: "Touch: swipe or drag left or right for cards, up for details, down to go back. Tap the command or a card.",
+    };
+
+    const command = document.getElementById("command");
+    const cards = Array.from(document.querySelectorAll("[data-galion-card]"));
+    const details = document.getElementById("details");
+    const log = document.getElementById("log");
+    const hint = document.getElementById("hint");
+    const modeButtons = Array.from(document.querySelectorAll("[data-mode]"));
+
+    let cardIndex = 0;
+    let detailsOpen = false;
+    let lastCommand = "";
+
+    const copy = [
+      "A local reading of this session. Nothing is fetched.",
+      "Notes you type stay in this page until you reload.",
+      "The command field is the one prompt. Submit sends the line.",
+      "Quiet keeps the page still. No sound is played here.",
+    ];
+
+    function showCard(index) {
+      cardIndex = (index + cards.length) % cards.length;
+      cards.forEach((card, i) => {
+        card.setAttribute("aria-current", i === cardIndex ? "true" : "false");
+      });
+      if (detailsOpen) renderDetails();
+    }
+
+    function renderDetails() {
+      details.hidden = !detailsOpen;
+      details.classList.toggle("open", detailsOpen);
+      details.textContent = detailsOpen ? copy[cardIndex] : "";
+    }
+
+    function pushLog(detail) {
+      const item = document.createElement("li");
+      const bits = [detail.intent, detail.mode, detail.source];
+      if (detail.direction) bits.push(detail.direction);
+      item.textContent = bits.join(" · ");
+      log.prepend(item);
+      while (log.children.length > 8) log.lastChild.remove();
+    }
+
+    function setModeButtons(mode) {
+      modeButtons.forEach((button) => {
+        button.setAttribute("aria-pressed", button.dataset.mode === mode ? "true" : "false");
+      });
+      hint.textContent = hints[mode] || hints.auto;
+    }
+
+    const adapter = createInputAdapter({
+      mode: "auto",
+      ignoreSelector: ".mode-line",
+      onIntent(detail) {
+        pushLog(detail);
+        if (detail.intent === "focus-command") {
+          command.focus();
+        } else if (detail.intent === "next-card") {
+          const focused = cards.indexOf(detail.target);
+          if (focused >= 0) showCard(focused);
+          else if (!detail.spatial) showCard(cardIndex + 1);
+        } else if (detail.intent === "prev-card") {
+          const focused = cards.indexOf(detail.target);
+          if (focused >= 0) showCard(focused);
+          else if (!detail.spatial) showCard(cardIndex - 1);
+        } else if (detail.intent === "toggle-details") {
+          detailsOpen = !detailsOpen;
+          renderDetails();
+        } else if (detail.intent === "submit") {
+          if (document.activeElement === command || command.value) {
+            lastCommand = command.value.trim();
+            detailsOpen = true;
+            details.hidden = false;
+            details.classList.add("open");
+            details.textContent = lastCommand
+              ? "Submitted: " + lastCommand
+              : "Submit needs a line in the command field.";
+          } else {
+            detailsOpen = true;
+            renderDetails();
+          }
+        } else if (detail.intent === "back") {
+          if (detailsOpen) {
+            detailsOpen = false;
+            renderDetails();
+          } else if (command.value) {
+            command.value = "";
+          }
+        }
+      },
+    });
+
+    modeButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const mode = button.dataset.mode;
+        adapter.setMode(mode);
+        setModeButtons(mode);
+      });
+    });
+
+    cards.forEach((card, index) => {
+      card.addEventListener("focus", () => showCard(index));
+    });
+
+    setModeButtons("auto");
+    showCard(0);
+    hint.textContent = hints.auto;
+  </script>
+</body>
+</html>
